@@ -4,7 +4,7 @@
   "description": "",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.106.1"
+    "vscode": "^1.106.0"
   },
   "categories": [
     "Other"
@@ -16,6 +16,10 @@
       {
         "command": "mcp-start-server-repro.helloWorld",
         "title": "Hello World"
+      },
+      {
+        "command": "mcp-start-server-repro.activateAndListTools",
+        "title": "Debug: Start MCP Server and List Tools"
       }
     ]
   },

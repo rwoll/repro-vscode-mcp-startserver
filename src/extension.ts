@@ -20,6 +20,19 @@ export function activate(context: vscode.ExtensionContext) {
 	});
 
 	context.subscriptions.push(disposable);
+
+	const activateAndListToolsCommand = vscode.commands.registerCommand(
+		'mcp-start-server-repro.activateAndListTools',
+		async () => {
+			try {
+				await vscode.commands.executeCommand('workbench.mcp.startServer', 'everything');
+				await vscode.window.showInformationMessage('Activated!');
+			} catch (error) {
+				await vscode.window.showErrorMessage(`Error activating MCP server: ${error}`);
+			}
+		},
+	);
+	context.subscriptions.push(activateAndListToolsCommand);
 }
 
 // This method is called when your extension is deactivated
